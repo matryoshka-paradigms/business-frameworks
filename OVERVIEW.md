@@ -54,6 +54,12 @@ The cost column is model tokens at list prices; the node's price ($0.05 a purcha
 
 `GET /fit?decision=<decision-path>&model=<your model>` is free and answers from the table above, by kind of question. For screens and thresholds (hurdle, concentration, adjacency, pace, owner pay, build or run) the recommended path is a small model with the node: 12 of 12 rule-right on those questions at $0.0047 per rule-right answer in model tokens (the node's price is not included), against a frontier model alone at $0.435 and a frontier model with the node at $0.181 — and no difference in rule-right rate between the small model with the node and the frontier model with the node that this sample could detect (15 of 20 against 5 of 8, p = 0.65). For the four decisions that are arithmetic over periods (runway, cash cycle, reinvest or distribute, price) the text lifted neither model's answers; the recommended path is the applied route, which computes the verdict. Every figure carries its n and date and is labelled a pilot until the comparison test replaces it; the verdict says `unproven` or `not_measured` where that is the truth.
 
+## Check what you were served
+
+Before the endpoint serves a node, it checks the stored object against a signed accepted list. The list gives a SHA-256 fingerprint for each node at each version, with who accepted it and when. An object that fails its check is never served: the endpoint gives the last accepted version of that node in its place, or nothing, and when it gives nothing, nothing is charged. The list is public at `/accepted-list`, its signature at `/accepted-list/signature` and the public key at `/accepted-list/public-key`. The public key is also on the dataset card and in the repository, so the check does not rest on the endpoint's word alone. `text_since` names the earliest listed version from which a node's words are unchanged, and earlier versions stay readable at their own handle.
+
+The key is in [`ACCEPTED-LIST-PUBLIC-KEY.txt`](ACCEPTED-LIST-PUBLIC-KEY.txt) at the root of this repository, with three steps for checking a node. Its SHA-256 fingerprint is `fb53767c3afff8b504247a797e97cd7fee8fc6cde6cc57fcecdc6565ad7fc165`. No outside party has audited this.
+
 ## Use it in four calls
 
 1. `GET https://business-frameworks.matryoshka-paradigms.workers.dev/catalogue` — every handle, its sizes and price, and the twenty bundles. Free.
