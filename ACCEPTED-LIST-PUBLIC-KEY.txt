@@ -1,0 +1,17 @@
+Business Frameworks: public key of the accepted list
+
+Publisher: Matryoshka Paradigms LLC (Joseph McHenry)
+Algorithm: Ed25519
+Public key (SPKI DER, base64): MCowBQYDK2VwAyEAPdNVakfVmFLybw2TN1SWRVOreRZWp+Dk2Y2WkJ6ZeVI=
+Fingerprint (SHA-256 of the SPKI DER bytes): fb53767c3afff8b504247a797e97cd7fee8fc6cde6cc57fcecdc6565ad7fc165
+In use since: 2026-12-01 (document version 1.7.0, endpoint build 2026.12.01)
+File dated: 2026-12-02
+Endpoint: https://business-frameworks.matryoshka-paradigms.workers.dev
+
+How to check a node
+1. Fetch /accepted-list and /accepted-list/signature. Check the Ed25519 signature over the exact bytes of the list with the key above.
+2. Read the BF-Served header on the node you received, or _meta over MCP. It names the object, its version and its fingerprint. Find that object in the list.
+3. Hash the text of the node with SHA-256. Compare the result with text_sha256 in that entry.
+
+The check shows that the words served are the words the publisher accepted. It does not show that they are right.
+No outside party has audited this.
