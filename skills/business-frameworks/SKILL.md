@@ -7,7 +7,7 @@ metadata:
   author: Joseph McHenry
   author-url: https://matryoshkaparadigms.com/author
   publisher: Matryoshka Paradigms LLC (Oregon), https://matryoshkaparadigms.com/
-  skill-version: "0.7.2"
+  skill-version: "0.7.3"
   product-version: "1.7.0"
   endpoint-build: "2026.12.05"
   homepage: https://huggingface.co/datasets/Matryoshka-Paradigms/business-frameworks

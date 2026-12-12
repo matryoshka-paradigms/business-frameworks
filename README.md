@@ -41,7 +41,7 @@ Twenty-five nodes are free. One hundred and sixty-two deeper nodes are sold one 
 
 1. Read `SKILL.md`. It is the whole skill.
 2. Confirm the only host named is the one above, and that the pay-to address in the payment rules equals `product.pay_to` in the live catalogue.
-3. Pin the tagged release you reviewed (this one is `v0.7.2`) if you want the text you reviewed to be the text that runs.
+3. Pin the tagged release you reviewed (this one is `v0.7.3`) if you want the text you reviewed to be the text that runs.
 4. The skill ships no code. If a body you send to an apply route fails its schema, the endpoint answers `400` and does not charge; check bodies against `input_schema` before paying all the same.
 
 ## Check what you were served
@@ -58,6 +58,7 @@ Scope is businesses up to about $50M revenue. This is not legal, tax or investme
 
 ## Changes
 
+- **0.7.3 (2026-12-12)** — a patch: the sentence on what the endpoint records is shortened, in this README and in the skill. Nothing else changed.
 - **0.7.2 (2026-12-12)** — a correction, for endpoint build 2026.12.05: the skill, this README, `OVERVIEW.md`, `DECISIONS.md`, the handle reference and the two manifests had kept the prices and the paid bundle of before that build. No bundle is sold: the resolver names the nodes a broad task takes, a set's address lists them free, and each node is bought on its own. An applied decision has its own price, which is not its node's. The handle reference and the decision tables carry the catalogue's prices of 2026-12-12; the payment check for an applied decision reads `apply_price_usd`. No node text changed; the cap of USD 0.05 a payment is unchanged.
 - **0.7.1 (2026-12-02)** — a patch: the skill, the nodes, the prices and the endpoint are unchanged. The public key of the accepted list is in this repository as `ACCEPTED-LIST-PUBLIC-KEY.txt`, with three steps for checking a node. This README and `OVERVIEW.md` now state how the endpoint checks what it serves.
 - **0.7.0 (2026-12-01)** — document version 1.7.0 on endpoint build 2026.12.01: 187 nodes, 25 free. Three branches, each opening with a free root — `idea`, `platform` and `crowd` — and 27 further nodes: seven unit-model pages under `cash-flow/pro-forma`, and decisions and methods for a venture before and at its start. 71 node texts revised. A node keeps its version until its words, its links or its citations change: 118 nodes carry `@1.7.0` and 69 stay at `@1.6.1`, so take the handle the catalogue gives. Each node the endpoint serves names the accepted object it was made from, with its version and fingerprint, and the list of accepted objects is signed (`/accepted-list`); the public key is also on the dataset card. Two pages take reports and claims about a sentence in a node, `/report` and `/claim`. The skill: the layer table, the handle reference and `DECISIONS.md` follow the 187 nodes, and Shapes says how to check a served node; no step, routing row, payment rule or trigger description changes. `server.json` at 2026.12.01 for the MCP Registry.
