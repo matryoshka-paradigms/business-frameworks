@@ -1,8 +1,8 @@
 # The decisions — what each takes, what it returns
 
-*Document version 1.7.0 (endpoint build 2026.12.01). Eighty-one decision nodes, each in the shape inputs / rule / action / check; fifteen of them are applied to the caller's own figures at `POST /apply/<path>` for the node's price (USD 0.05), and the other sixty-six are served as nodes only. From document version 1.6.1 each applied route computes the rule its node states: the six that 1.6 left on the 1.5 rule — `value/decide/reinvest-or-distribute`, `value/decide/build-or-run-for-cash`, `risk/decide/concentration`, `growth/decide/pace`, `growth/decide/price` and `growth/decide/adjacency` — were rebuilt in endpoint build 2026.11.18 and take the inputs listed below. The schema, an example and the names of the figures the rule returns are free at `GET /apply/<path>`; an unpaid POST answers 402 with `body_check`, so a body is found wrong before anything is paid. The rule is applied exactly as the node states it — no model sits between the inputs and the answer. Prices and handles are in the live catalogue; this page is for orientation.*
+*Document version 1.7.0 (endpoint build 2026.12.05). Eighty-one decision nodes, each in the shape inputs / rule / action / check; fifteen of them are applied to the caller's own figures at `POST /apply/<path>` at the applied decision's own catalogue price (USD 0.011 on 2026-12-12), and the other sixty-six are served as nodes only. From document version 1.6.1 each applied route computes the rule its node states: the six that 1.6 left on the 1.5 rule — `value/decide/reinvest-or-distribute`, `value/decide/build-or-run-for-cash`, `risk/decide/concentration`, `growth/decide/pace`, `growth/decide/price` and `growth/decide/adjacency` — were rebuilt in endpoint build 2026.11.18 and take the inputs listed below. The schema, an example and the names of the figures the rule returns are free at `GET /apply/<path>`; an unpaid POST answers 402 with `body_check`, so a body is found wrong before anything is paid. The rule is applied exactly as the node states it — no model sits between the inputs and the answer. Prices and handles are in the live catalogue; this page is for orientation. The prices in its tables are the catalogue's on 2026-12-12, during a price study that ends on 2026-12-13 (UTC).*
 
-Ask narrow, pay per node; ask broad, get a quoted bundle at USD 0.05, stated before you pay. When the question gives figures for a decision, the applied route computes them; the answer reports its result and does not recompute it.
+Pay per node: each node and each applied decision is bought on its own, at its catalogue price. No bundle is sold; the free resolver names the nodes a task needs. When the question gives figures for a decision, the applied route computes them; the answer reports its result and does not recompute it.
 
 ## The ten decisions of value, cash flow, risk and growth
 
@@ -68,122 +68,122 @@ Ask narrow, pay per node; ask broad, get a quoted bundle at USD 0.05, stated bef
 
 ## Two ethics decisions at document version 1.4 — nodes only
 
-Served as nodes at USD 0.05 each, in the same shape; no apply route yet (`/apply` and `/fit` answer `unknown_decision` for them). Read `ethics/feasible` (free) first: it says which options are struck before anything is ranked.
+Served as nodes, each at its catalogue price, in the same shape; no apply route yet (`/apply` and `/fit` answer `unknown_decision` for them). Read `ethics/feasible` (free) first: it says which options are struck before anything is ranked.
 
 | Decision | Handle | Tokens | Price |
 |---|---|---|---|
-| A safety objection against cost or schedule | `ethics/decide/safety-concern` | 230 | USD 0.05 |
-| Telling the people who rely on a fact | `ethics/decide/disclose` | 483 | USD 0.05 |
+| A safety objection against cost or schedule | `ethics/decide/safety-concern` | 230 | USD 0.0021 |
+| Telling the people who rely on a fact | `ethics/decide/disclose` | 483 | USD 0.015 |
 
 ## Five worker and quality decisions at document version 1.5 — nodes only
 
-Served as nodes at USD 0.05 each, in the same shape; no apply route yet (`/apply` and `/fit` answer `unknown_decision` for them). Read `worker/read-the-job` (free) before a worker decision: it places the role in one of seven situations, and every worker rule takes the situation as its first input. Read `quality/see-the-work` (free) before a quality decision: it says who judges the result, how soon, against what, and whether the maker can stop the work.
+Served as nodes, each at its catalogue price, in the same shape; no apply route yet (`/apply` and `/fit` answer `unknown_decision` for them). Read `worker/read-the-job` (free) before a worker decision: it places the role in one of seven situations, and every worker rule takes the situation as its first input. Read `quality/see-the-work` (free) before a quality decision: it says who judges the result, how soon, against what, and whether the maker can stop the work.
 
 | Decision | Handle | Tokens | Price |
 |---|---|---|---|
-| Redraw a role so that its holder can see what they finish | `worker/decide/design-the-job` | 545 | USD 0.05 |
-| What to count, who sees the count, and how a standard moves | `worker/decide/measure` | 614 | USD 0.05 |
-| A stake that works — share, say and sight, sized to the headcount | `worker/decide/share-the-gain` | 606 | USD 0.05 |
-| A known defect meets a date | `quality/decide/stop-or-ship` | 353 | USD 0.05 |
-| Who sets the standard, who judges against it, and how it moves | `quality/decide/standard` | 318 | USD 0.05 |
+| Redraw a role so that its holder can see what they finish | `worker/decide/design-the-job` | 545 | USD 0.016 |
+| What to count, who sees the count, and how a standard moves | `worker/decide/measure` | 614 | USD 0.0021 |
+| A stake that works — share, say and sight, sized to the headcount | `worker/decide/share-the-gain` | 606 | USD 0.0021 |
+| A known defect meets a date | `quality/decide/stop-or-ship` | 353 | USD 0.0021 |
+| Who sets the standard, who judges against it, and how it moves | `quality/decide/standard` | 318 | USD 0.01 |
 
 ## Forty decisions and fourteen methods added at document version 1.6 — nodes only
 
-Served as nodes at USD 0.05 each, in the same shape; none has an apply route (`/apply` answers `unknown_decision` for them, and `/fit` lists them as not measured). Each sits under the branch its path names, and each branch opens with a free root: read the root first, then the one node the question turns on. The fourteen methods — ten under `decision/`, three under `operate/` and `communicate/advise` — are written as inputs / rule / action / check without being a single yes-or-no decision.
+Served as nodes, each at its catalogue price, in the same shape; none has an apply route (`/apply` answers `unknown_decision` for them, and `/fit` lists them as not measured). Each sits under the branch its path names, and each branch opens with a free root: read the root first, then the one node the question turns on. The fourteen methods — ten under `decision/`, three under `operate/` and `communicate/advise` — are written as inputs / rule / action / check without being a single yes-or-no decision.
 
 | Decision or method | Handle | Tokens | Price |
 |---|---|---|---|
-| Telling a group about a change | `communicate/decide/tell-a-group` | 279 | USD 0.05 |
-| Asking a decider for something | `communicate/decide/the-ask` | 371 | USD 0.05 |
-| How to run the channels that win customers | `customer/decide/acquire` | 530 | USD 0.05 |
-| Whom to keep, and how | `customer/decide/retain` | 384 | USD 0.05 |
-| Which customers to serve | `customer/decide/select` | 254 | USD 0.05 |
-| An adjacent move and the trade-offs it meets | `growth/decide/adjacency/trade-off` | 221 | USD 0.05 |
-| A venture hosted inside an existing business | `growth/decide/pace/hosted-venture` | 457 | USD 0.05 |
-| How a new venture is judged and funded | `growth/decide/pace/innovation-hurdle` | 399 | USD 0.05 |
-| Pricing to reach critical mass | `growth/decide/price/critical-mass` | 500 | USD 0.05 |
-| Measuring what buyers will pay | `growth/decide/price/measure-wtp` | 252 | USD 0.05 |
-| The unit and structure of a price | `growth/decide/price/structure` | 305 | USD 0.05 |
-| The first months after a change of owner | `operate/decide/first-90-days` | 277 | USD 0.05 |
-| Who does the improving | `operate/decide/improvement-staffing` | 338 | USD 0.05 |
-| A team or a working group | `operate/decide/team-or-group` | 269 | USD 0.05 |
-| What the owner hands over | `owner/decide/delegate` | 420 | USD 0.05 |
-| The owner under pressure | `owner/decide/under-pressure` | 386 | USD 0.05 |
-| The terms that limit what one counterparty can cost | `risk/decide/concentration/counterparty` | 415 | USD 0.05 |
-| Dependence on one person | `risk/decide/concentration/key-person` | 404 | USD 0.05 |
-| A commitment that cannot be undone | `risk/decide/premortem` | 438 | USD 0.05 |
-| The substitute that could replace the business | `risk/decide/substitute` | 547 | USD 0.05 |
-| Dependence on a supplier | `risk/decide/supply` | 432 | USD 0.05 |
-| Whether a move needs a new business model | `strategy/decide/business-model` | 385 | USD 0.05 |
-| Buying a competitor | `strategy/decide/buy-a-rival` | 310 | USD 0.05 |
-| The field to compete in | `strategy/decide/industry` | 425 | USD 0.05 |
-| Make a stage or contract for it | `strategy/decide/integrate-or-contract` | 369 | USD 0.05 |
-| An offer for those who do not buy today | `strategy/decide/new-market` | 380 | USD 0.05 |
-| The position | `strategy/decide/position` | 439 | USD 0.05 |
-| The core of the strategy in one phrase | `strategy/decide/position/principle` | 388 | USD 0.05 |
-| Buying a going concern | `value/decide/buy-a-firm` | 568 | USD 0.05 |
-| Diligence before a purchase | `value/decide/buy-a-firm/diligence` | 462 | USD 0.05 |
-| Selling the firm | `value/decide/run-the-sale` | 437 | USD 0.05 |
-| A newcomer's first months | `worker/decide/arrive` | 250 | USD 0.05 |
-| A result that belongs to a group | `worker/decide/design-the-job/group` | 233 | USD 0.05 |
-| A hard conversation | `worker/decide/hard-talk` | 432 | USD 0.05 |
-| How a skill is learned | `worker/decide/learn` | 304 | USD 0.05 |
-| The written expectation and the first miss | `worker/decide/measure/first-miss` | 234 | USD 0.05 |
-| Whom to hire | `worker/decide/select` | 298 | USD 0.05 |
-| A stake for one key person | `worker/decide/share-the-gain/key-person-stake` | 370 | USD 0.05 |
-| How managers are paid | `worker/decide/share-the-gain/managers` | 201 | USD 0.05 |
-| How sellers are paid | `worker/decide/share-the-gain/seller-pay` | 242 | USD 0.05 |
-| Advise: an answer as sure as its analysis | `communicate/advise` | 394 | USD 0.05 |
-| The question before the analysis | `decision/ask` | 234 | USD 0.05 |
-| How to carry a change | `decision/change` | 496 | USD 0.05 |
-| A change made without new money | `decision/change/no-cash` | 310 | USD 0.05 |
-| Scoring a change before it starts | `decision/change/score` | 328 | USD 0.05 |
-| Continue or stop | `decision/continue-or-stop` | 356 | USD 0.05 |
-| How many changes to carry at once | `decision/effort/initiatives` | 240 | USD 0.05 |
-| A test that can be believed | `decision/effort/test` | 407 | USD 0.05 |
-| A negotiation | `decision/negotiate` | 312 | USD 0.05 |
-| Acting on a prediction | `decision/predict` | 626 | USD 0.05 |
-| Who decides | `decision/who-decides` | 460 | USD 0.05 |
-| The few measures the business is run by | `operate/metrics` | 368 | USD 0.05 |
-| Where people sit, and who talks to whom | `operate/office` | 303 | USD 0.05 |
-| How a project is organized | `operate/project` | 389 | USD 0.05 |
+| Telling a group about a change | `communicate/decide/tell-a-group` | 279 | USD 0.0021 |
+| Asking a decider for something | `communicate/decide/the-ask` | 371 | USD 0.011 |
+| How to run the channels that win customers | `customer/decide/acquire` | 530 | USD 0.0021 |
+| Whom to keep, and how | `customer/decide/retain` | 384 | USD 0.0021 |
+| Which customers to serve | `customer/decide/select` | 254 | USD 0.008 |
+| An adjacent move and the trade-offs it meets | `growth/decide/adjacency/trade-off` | 221 | USD 0.0021 |
+| A venture hosted inside an existing business | `growth/decide/pace/hosted-venture` | 457 | USD 0.0021 |
+| How a new venture is judged and funded | `growth/decide/pace/innovation-hurdle` | 399 | USD 0.012 |
+| Pricing to reach critical mass | `growth/decide/price/critical-mass` | 500 | USD 0.015 |
+| Measuring what buyers will pay | `growth/decide/price/measure-wtp` | 252 | USD 0.008 |
+| The unit and structure of a price | `growth/decide/price/structure` | 305 | USD 0.0021 |
+| The first months after a change of owner | `operate/decide/first-90-days` | 277 | USD 0.0021 |
+| Who does the improving | `operate/decide/improvement-staffing` | 338 | USD 0.01 |
+| A team or a working group | `operate/decide/team-or-group` | 269 | USD 0.0021 |
+| What the owner hands over | `owner/decide/delegate` | 420 | USD 0.0021 |
+| The owner under pressure | `owner/decide/under-pressure` | 386 | USD 0.012 |
+| The terms that limit what one counterparty can cost | `risk/decide/concentration/counterparty` | 415 | USD 0.013 |
+| Dependence on one person | `risk/decide/concentration/key-person` | 404 | USD 0.0021 |
+| A commitment that cannot be undone | `risk/decide/premortem` | 438 | USD 0.0021 |
+| The substitute that could replace the business | `risk/decide/substitute` | 547 | USD 0.016 |
+| Dependence on a supplier | `risk/decide/supply` | 432 | USD 0.0021 |
+| Whether a move needs a new business model | `strategy/decide/business-model` | 385 | USD 0.012 |
+| Buying a competitor | `strategy/decide/buy-a-rival` | 310 | USD 0.009 |
+| The field to compete in | `strategy/decide/industry` | 425 | USD 0.0021 |
+| Make a stage or contract for it | `strategy/decide/integrate-or-contract` | 369 | USD 0.0021 |
+| An offer for those who do not buy today | `strategy/decide/new-market` | 380 | USD 0.0021 |
+| The position | `strategy/decide/position` | 439 | USD 0.013 |
+| The core of the strategy in one phrase | `strategy/decide/position/principle` | 388 | USD 0.0021 |
+| Buying a going concern | `value/decide/buy-a-firm` | 568 | USD 0.017 |
+| Diligence before a purchase | `value/decide/buy-a-firm/diligence` | 462 | USD 0.014 |
+| Selling the firm | `value/decide/run-the-sale` | 437 | USD 0.0021 |
+| A newcomer's first months | `worker/decide/arrive` | 250 | USD 0.0021 |
+| A result that belongs to a group | `worker/decide/design-the-job/group` | 233 | USD 0.0021 |
+| A hard conversation | `worker/decide/hard-talk` | 432 | USD 0.013 |
+| How a skill is learned | `worker/decide/learn` | 304 | USD 0.009 |
+| The written expectation and the first miss | `worker/decide/measure/first-miss` | 234 | USD 0.0021 |
+| Whom to hire | `worker/decide/select` | 298 | USD 0.009 |
+| A stake for one key person | `worker/decide/share-the-gain/key-person-stake` | 370 | USD 0.011 |
+| How managers are paid | `worker/decide/share-the-gain/managers` | 201 | USD 0.006 |
+| How sellers are paid | `worker/decide/share-the-gain/seller-pay` | 242 | USD 0.0021 |
+| Advise: an answer as sure as its analysis | `communicate/advise` | 394 | USD 0.0021 |
+| The question before the analysis | `decision/ask` | 234 | USD 0.0021 |
+| How to carry a change | `decision/change` | 496 | USD 0.0021 |
+| A change made without new money | `decision/change/no-cash` | 310 | USD 0.009 |
+| Scoring a change before it starts | `decision/change/score` | 328 | USD 0.01 |
+| Continue or stop | `decision/continue-or-stop` | 356 | USD 0.011 |
+| How many changes to carry at once | `decision/effort/initiatives` | 240 | USD 0.0021 |
+| A test that can be believed | `decision/effort/test` | 407 | USD 0.0021 |
+| A negotiation | `decision/negotiate` | 312 | USD 0.01 |
+| Acting on a prediction | `decision/predict` | 626 | USD 0.019 |
+| Who decides | `decision/who-decides` | 460 | USD 0.014 |
+| The few measures the business is run by | `operate/metrics` | 368 | USD 0.011 |
+| Where people sit, and who talks to whom | `operate/office` | 303 | USD 0.0021 |
+| How a project is organized | `operate/project` | 389 | USD 0.012 |
 
 ## Nineteen decisions and eleven methods added at document version 1.7.0 — nodes only
 
-Served as nodes at USD 0.05 each, in the same shape; none has an apply route (`/apply` answers `unknown_decision` for them, and `/fit` lists them as not measured). Three sit under the branches new at 1.7.0 — `idea`, `platform` and `crowd` — each of which opens with a free root: read the root first, then the one node the question turns on. The eleven methods — seven unit-model pages under `cash-flow/pro-forma`, three under `decision/` and `idea/origin` — are written as inputs / rule / action / check without being a single yes-or-no decision.
+Served as nodes, each at its catalogue price, in the same shape; none has an apply route (`/apply` answers `unknown_decision` for them, and `/fit` lists them as not measured). Three sit under the branches new at 1.7.0 — `idea`, `platform` and `crowd` — each of which opens with a free root: read the root first, then the one node the question turns on. The eleven methods — seven unit-model pages under `cash-flow/pro-forma`, three under `decision/` and `idea/origin` — are written as inputs / rule / action / check without being a single yes-or-no decision.
 
 | Decision or method | Handle | Tokens | Price |
 |---|---|---|---|
-| Where the first money comes from | `cash-flow/decide/first-money` | 394 | USD 0.05 |
-| What the first version must be | `quality/decide/minimum-product` | 441 | USD 0.05 |
-| Complaints and problem signals | `quality/decide/problem-signal` | 423 | USD 0.05 |
-| Whether to make a promise | `communicate/decide/promise` | 414 | USD 0.05 |
-| How the product reaches its buyers | `customer/decide/channel` | 390 | USD 0.05 |
-| Which need to serve | `customer/decide/need` | 562 | USD 0.05 |
-| What counts as evidence from a customer | `customer/decide/evidence` | 540 | USD 0.05 |
-| When to leave paid work for the venture | `owner/decide/go-full-time` | 415 | USD 0.05 |
-| Whom to found with, and on what terms | `owner/decide/founders` | 412 | USD 0.05 |
-| The form of the firm | `owner/decide/entity` | 383 | USD 0.05 |
-| After a failure, before committing again | `owner/decide/after-failure` | 314 | USD 0.05 |
-| What must never be staked | `risk/decide/ruin` | 428 | USD 0.05 |
-| The first market | `strategy/decide/first-market` | 601 | USD 0.05 |
-| An invention: go alone, partner or license | `strategy/decide/license-or-integrate` | 329 | USD 0.05 |
-| An industry standard: adopt, shape or resist | `strategy/decide/industry-standard` | 320 | USD 0.05 |
-| Where to locate | `strategy/decide/location` | 322 | USD 0.05 |
-| A clash between colleagues | `worker/decide/colleague-conflict` | 484 | USD 0.05 |
-| Trust between strangers on a platform | `platform/decide/trust` | 314 | USD 0.05 |
-| Putting work to an open call | `crowd/decide/convene` | 333 | USD 0.05 |
-| Unit model: reading a projection | `cash-flow/pro-forma/projection` | 335 | USD 0.05 |
-| Unit model: price first, then the cost it allows | `cash-flow/pro-forma/price-and-cost` | 331 | USD 0.05 |
-| Unit model: the step where capacity runs out | `cash-flow/pro-forma/capacity-step` | 263 | USD 0.05 |
-| Unit model: a flat fee against a cost per use | `cash-flow/pro-forma/cost-per-use` | 327 | USD 0.05 |
-| Unit model: the cost to win one customer | `cash-flow/pro-forma/cost-to-win` | 314 | USD 0.05 |
-| Unit model: valuing an action short of a sale | `cash-flow/pro-forma/value-per-action` | 355 | USD 0.05 |
-| Unit model: costs before the first sale | `cash-flow/pro-forma/pre-opening` | 266 | USD 0.05 |
-| Whether to commit money in bulk | `decision/check-before-commit` | 501 | USD 0.05 |
-| Which figures to borrow, and from which businesses | `decision/analog` | 583 | USD 0.05 |
-| The smallest test that could end the idea | `decision/smallest-test` | 402 | USD 0.05 |
-| Where an idea comes from | `idea/origin` | 307 | USD 0.05 |
+| Where the first money comes from | `cash-flow/decide/first-money` | 394 | USD 0.012 |
+| What the first version must be | `quality/decide/minimum-product` | 441 | USD 0.013 |
+| Complaints and problem signals | `quality/decide/problem-signal` | 423 | USD 0.0021 |
+| Whether to make a promise | `communicate/decide/promise` | 414 | USD 0.013 |
+| How the product reaches its buyers | `customer/decide/channel` | 390 | USD 0.012 |
+| Which need to serve | `customer/decide/need` | 562 | USD 0.0021 |
+| What counts as evidence from a customer | `customer/decide/evidence` | 540 | USD 0.016 |
+| When to leave paid work for the venture | `owner/decide/go-full-time` | 415 | USD 0.0021 |
+| Whom to found with, and on what terms | `owner/decide/founders` | 412 | USD 0.012 |
+| The form of the firm | `owner/decide/entity` | 383 | USD 0.0021 |
+| After a failure, before committing again | `owner/decide/after-failure` | 314 | USD 0.01 |
+| What must never be staked | `risk/decide/ruin` | 428 | USD 0.013 |
+| The first market | `strategy/decide/first-market` | 601 | USD 0.018 |
+| An invention: go alone, partner or license | `strategy/decide/license-or-integrate` | 329 | USD 0.0021 |
+| An industry standard: adopt, shape or resist | `strategy/decide/industry-standard` | 320 | USD 0.0021 |
+| Where to locate | `strategy/decide/location` | 322 | USD 0.01 |
+| A clash between colleagues | `worker/decide/colleague-conflict` | 484 | USD 0.0021 |
+| Trust between strangers on a platform | `platform/decide/trust` | 314 | USD 0.0021 |
+| Putting work to an open call | `crowd/decide/convene` | 333 | USD 0.01 |
+| Unit model: reading a projection | `cash-flow/pro-forma/projection` | 335 | USD 0.01 |
+| Unit model: price first, then the cost it allows | `cash-flow/pro-forma/price-and-cost` | 331 | USD 0.0021 |
+| Unit model: the step where capacity runs out | `cash-flow/pro-forma/capacity-step` | 263 | USD 0.0021 |
+| Unit model: a flat fee against a cost per use | `cash-flow/pro-forma/cost-per-use` | 327 | USD 0.0021 |
+| Unit model: the cost to win one customer | `cash-flow/pro-forma/cost-to-win` | 314 | USD 0.0021 |
+| Unit model: valuing an action short of a sale | `cash-flow/pro-forma/value-per-action` | 355 | USD 0.011 |
+| Unit model: costs before the first sale | `cash-flow/pro-forma/pre-opening` | 266 | USD 0.008 |
+| Whether to commit money in bulk | `decision/check-before-commit` | 501 | USD 0.015 |
+| Which figures to borrow, and from which businesses | `decision/analog` | 583 | USD 0.0021 |
+| The smallest test that could end the idea | `decision/smallest-test` | 402 | USD 0.0021 |
+| Where an idea comes from | `idea/origin` | 307 | USD 0.0021 |
 
 ## Three rule sentences re-worded at document version 1.3
 

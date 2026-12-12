@@ -1,13 +1,13 @@
 # Business Frameworks — agent skill
 
-Operating judgement for running a business from launch to about $50M in revenue, by Joseph McHenry (author page: https://matryoshkaparadigms.com/author), published by Matryoshka Paradigms LLC, Oregon (https://matryoshkaparadigms.com/), packaged as an Agent Skill. The skill tells an agent how to read the free top layer, how to pick the one deeper node that answers a narrow question or the quoted bundle that answers a broad one, and how to pay over x402 with the user's approval.
+Operating judgement for running a business from launch to about $50M in revenue, by Joseph McHenry (author page: https://matryoshkaparadigms.com/author), published by Matryoshka Paradigms LLC, Oregon (https://matryoshkaparadigms.com/), packaged as an Agent Skill. The skill tells an agent how to read the free top layer, how to pick the one deeper node that answers a narrow question or the set of nodes that answers a broad one, and how to pay over x402 with the user's approval.
 
-> Ask narrow, pay per node; ask broad, get a quoted bundle at USD 0.05, stated before you pay.
+> Pay per node: each node and each applied decision is bought on its own, at its catalogue price. No bundle is sold; the free resolver names the nodes a task needs.
 
 - Canonical page and free layer: https://huggingface.co/datasets/Matryoshka-Paradigms/business-frameworks
 - Endpoint and catalogue: https://business-frameworks.matryoshka-paradigms.workers.dev/catalogue
 - Cite as: McHenry, J. (2026). *Business Frameworks*, document version 1.7.0, `business-frameworks/<path>@<version>`.
-- Why use it, measured: [`OVERVIEW.md`](OVERVIEW.md) — what the nodes change in an agent's answers, with the with-and-without table (2026-10-08), and three worked calls at document version 1.3: a narrow question, a broad one, and a decision run on the user's figures.
+- Why use it, measured: [`OVERVIEW.md`](OVERVIEW.md) — what the nodes change in an agent's answers, with the with-and-without table (2026-10-08), and three worked calls: a narrow question, a broad one, and a decision run on the user's figures.
 - Before paying, what a node does for your kind of question and your model: https://business-frameworks.matryoshka-paradigms.workers.dev/fit — the measured rule-right rates, the cost per right answer and the recommended path, with a verdict per decision (`use`, `apply`, `unproven`, `not_measured`, `skip`); every decision is listed — the five market decisions and every decision added from document version 1.4 on as `not_measured`; the same block is in every 402.
 
 ## What is in this repository
@@ -15,7 +15,7 @@ Operating judgement for running a business from launch to about $50M in revenue,
 | Path | What it is |
 |---|---|
 | `skills/business-frameworks/SKILL.md` | The skill: when to use it, the steps, the payment rules |
-| `skills/business-frameworks/references/handles.md` | Handles, token counts, prices and the twenty bundles copied from the catalogue |
+| `skills/business-frameworks/references/handles.md` | Handles, token counts, prices and the twenty named sets copied from the catalogue |
 | `.claude-plugin/marketplace.json`, `plugin.json` | Let Claude Code and the Claude plugin directory install the skill as a plugin |
 | `LICENSE.md` | MIT for the files in this repository; the free layer CC BY-ND 4.0; paid node text all rights reserved |
 | `OVERVIEW.md` | Why an agent should use the nodes, in compute terms, with the measured table |
@@ -35,13 +35,13 @@ What the endpoint records: the endpoint keeps a request log: time, method, path,
 
 ## What it costs and who pays
 
-Twenty-five nodes are free. One hundred and sixty-two deeper nodes cost $0.02 to $0.05 each, fifteen of the eighty-one decisions can be applied to your own numbers for $0.05, and a bundle — the nodes a broad task takes, quoted free first — costs a flat $0.05 with or without its scale band, paid in USDC on Base over x402. Nothing on the endpoint costs more than $0.05 a call. Payment needs an x402 client and a wallet you supply and control. The skill instructs the agent to state the handle and price, to check the payment terms against the catalogue, and to pay only with your approval. Without a wallet the free layer and the free input schemas still work.
+Twenty-five nodes are free. One hundred and sixty-two deeper nodes are sold one at a time, each at its catalogue price, and fifteen of the eighty-one decisions can be applied to your own numbers at the applied decision's own price, paid in USDC on Base over x402. No bundle is sold: for a broad task the free resolver names the nodes it takes, and each is bought on its own. On 2026-12-12 (endpoint build 2026.12.05) a paid node cost $0.0021 to $0.026 and an applied decision $0.011; a price study ends on 2026-12-13 (UTC), and the catalogue and each 402 carry the price in force. Nothing on the endpoint costs more than $0.05 a call. Payment needs an x402 client and a wallet you supply and control. The skill instructs the agent to state the handle and price, to check the payment terms against the catalogue, and to pay only with your approval. Without a wallet the free layer and the free input schemas still work.
 
 ## What to check before you install
 
 1. Read `SKILL.md`. It is the whole skill.
 2. Confirm the only host named is the one above, and that the pay-to address in the payment rules equals `product.pay_to` in the live catalogue.
-3. Pin the tagged release you reviewed (this one is `v0.7.1`) if you want the text you reviewed to be the text that runs.
+3. Pin the tagged release you reviewed (this one is `v0.7.2`) if you want the text you reviewed to be the text that runs.
 4. The skill ships no code. If a body you send to an apply route fails its schema, the endpoint answers `400` and does not charge; check bodies against `input_schema` before paying all the same.
 
 ## Check what you were served
@@ -58,6 +58,7 @@ Scope is businesses up to about $50M revenue. This is not legal, tax or investme
 
 ## Changes
 
+- **0.7.2 (2026-12-12)** — a correction, for endpoint build 2026.12.05: the skill, this README, `OVERVIEW.md`, `DECISIONS.md`, the handle reference and the two manifests had kept the prices and the paid bundle of before that build. No bundle is sold: the resolver names the nodes a broad task takes, a set's address lists them free, and each node is bought on its own. An applied decision has its own price, which is not its node's. The handle reference and the decision tables carry the catalogue's prices of 2026-12-12; the payment check for an applied decision reads `apply_price_usd`. No node text changed; the cap of USD 0.05 a payment is unchanged.
 - **0.7.1 (2026-12-02)** — a patch: the skill, the nodes, the prices and the endpoint are unchanged. The public key of the accepted list is in this repository as `ACCEPTED-LIST-PUBLIC-KEY.txt`, with three steps for checking a node. This README and `OVERVIEW.md` now state how the endpoint checks what it serves.
 - **0.7.0 (2026-12-01)** — document version 1.7.0 on endpoint build 2026.12.01: 187 nodes, 25 free. Three branches, each opening with a free root — `idea`, `platform` and `crowd` — and 27 further nodes: seven unit-model pages under `cash-flow/pro-forma`, and decisions and methods for a venture before and at its start. 71 node texts revised. A node keeps its version until its words, its links or its citations change: 118 nodes carry `@1.7.0` and 69 stay at `@1.6.1`, so take the handle the catalogue gives. Each node the endpoint serves names the accepted object it was made from, with its version and fingerprint, and the list of accepted objects is signed (`/accepted-list`); the public key is also on the dataset card. Two pages take reports and claims about a sentence in a node, `/report` and `/claim`. The skill: the layer table, the handle reference and `DECISIONS.md` follow the 187 nodes, and Shapes says how to check a served node; no step, routing row, payment rule or trigger description changes. `server.json` at 2026.12.01 for the MCP Registry.
 - **0.6.2 (2026-11-18)** — a patch for endpoint build 2026.11.19; document version stays 1.6.1, and no node text, price or rule changed. Every catalogue row, paid node's `402` and node body carries `text_since`, the earliest listed version from which the node's text has not changed, and a read of an earlier version says whether its words are the current ones (`text_same_as_current`): 148 of the 154 nodes carry words that predate 1.6.1. The free schema of each applied decision names the figures its rule returns (`returns`) and links the nodes on other terms and vectors that its action moves (`rel: crossing`, 21 links). The resolver names the vector, and the free root to read first, for a customer, owner, operate, strategy or communicate question that no bundle answers; its no-match list names the free root of every branch. The fit record on a paid node's `402` no longer says a node was measured when the pilot did not cover it: the 54 nodes added after 2026-10-08 say not measured, and the 12 whose words have changed since say so. The skill: Shapes lists the new fields; no step, routing row or payment rule changes, and the trigger description is unchanged. `server.json` at 2026.11.19 for the MCP Registry.
