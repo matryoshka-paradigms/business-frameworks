@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.matryoshka-paradigms/business-frameworks",
   "title": "Business Frameworks",
-  "description": "Operating judgement for businesses under $50M revenue. Free top layer; paid nodes and applied decisions over x402, each bought on its own.",
+  "description": "Operating judgement for businesses under $50M revenue. Free top layer; nodes sold singly over x402.",
   "version": "2026.12.13",
   "websiteUrl": "https://matryoshkaparadigms.com/",
   "icons": [
