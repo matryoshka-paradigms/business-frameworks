@@ -1,15 +1,15 @@
 ---
 name: business-frameworks
-description: Operating judgement for a business from launch to about 50M US dollars of revenue: short versioned decision frameworks on V = CF/(r − g), the market as a chain of nodes, an ethics floor tested before anything is ranked, and the worker and quality vectors. Use when the user runs or advises a small or mid-sized business and must decide about value, cash flow, cost of capital, growth or the market — reinvest or distribute, owner pay, the cash cycle, runway, a hurdle rate, concentration, growth pace, a price, an adjacency, which chain node binds, pricing power, a shock — or about people and work: may we do this at all, a safety objection, a fact someone is owed, a role, a measure, a bonus, turnover, a known defect, a standard. Use it even when the figures are given; it adds the rule, not the arithmetic. The top layer is free; deeper nodes and applied decisions are paid per call over x402 (USDC on Base), each at its catalogue price and never above USD 0.05, with the user's approval; no bundle is sold. Not legal, tax or investment advice; not above 50M US dollars.
+description: Operating judgement for a business from launch to about 50M US dollars of revenue: decision frameworks on V = CF/(r − g), the market as a chain of nodes, an ethics floor tested before anything is ranked, the worker and quality vectors, and branches on the customer, owner, strategy, operations, communication, ideas, platforms and crowds. Use when the user runs or advises a business and must decide about value, cash flow, cost of capital, growth, the market or a venture before its first sale — reinvest or distribute, owner pay, the cash cycle, runway, a hurdle rate, concentration, growth pace, a price, an adjacency, pricing power, a shock, what to delegate — or about people and work: may we do this at all, a safety objection, a fact someone is owed, a role, a measure, a bonus, a known defect, a standard. The top layer is free; deeper nodes and applied decisions are paid per node over x402 (USDC on Base), never above USD 0.05, with the user's approval; no bundle is sold. Not legal, tax or investment advice.
 license: MIT for the files in this repository (this skill, its references, the manifest and the README); free-layer text quoted from the dataset card CC-BY-ND-4.0; paid node text all rights reserved (see LICENSE.md)
 compatibility: Needs outbound HTTPS to business-frameworks.matryoshka-paradigms.workers.dev. The free layer needs nothing else. Paid calls need an x402 client and a wallet holding USDC on Base, both supplied and controlled by the user.
 metadata:
   author: Joseph McHenry
   author-url: https://matryoshkaparadigms.com/author
   publisher: Matryoshka Paradigms LLC (Oregon), https://matryoshkaparadigms.com/
-  skill-version: "0.7.3"
+  skill-version: "0.7.4"
   product-version: "1.7.0"
-  endpoint-build: "2026.12.05"
+  endpoint-build: "2026.12.13"
   homepage: https://huggingface.co/datasets/Matryoshka-Paradigms/business-frameworks
 ---
 
@@ -108,6 +108,7 @@ This skill never reads, holds or transmits a key. The signature is made inside t
   - pay-to `0xbBaCd5111E0Ca3a52DdAA39D4723Cf75C1A75D91`, the same address as `product.pay_to` in the catalogue;
   - amount equal to the catalogue price for that handle — for an applied decision, its `apply_price_usd` — and never above USD 0.05 (50000 base units); nothing on this endpoint costs more.
 - **Set the client's per-payment cap** to USD 0.05 where the client has one.
+- **Prices are numbers.** From endpoint build 2026.12.13 every price on a JSON surface — `price_usd`, `apply_price_usd`, a set's `nodes_total_usd`, a quote's node prices — is a number in US dollars. The payment header's amounts (`maxPayment`, `amount_atomic`) are strings, as the x402 standard requires; compare against `amount_atomic` before paying.
 - **No wallet, no purchase.** If no x402 client is available, stop at the free layer, the free schema and the free quote. Tell the user which handle or set of nodes would answer the question and what each node costs. Never ask for, read or store a private key or recovery phrase.
 - **One call, one charge.** Check an apply body against `input_schema` before paying. Do not repeat a paid call for the same question; reuse the response, or the `download_url` it carries for a short while. A body that fails the schema is answered `400` with the schema and is not charged (the payment is verified but never settled); the signature is still spent, so check first.
 

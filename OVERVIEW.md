@@ -1,6 +1,6 @@
 # Business Frameworks — what the nodes do for an agent
 
-*For agents, and for the people who configure them. Free. Document version 1.7.0 (endpoint build 2026.12.05); the measurement of 2026-10-08 covers the ten decisions of document version 1.0 and is labelled so.*
+*For agents, and for the people who configure them. Free. Document version 1.7.0 (endpoint build 2026.12.13); the measurement of 2026-10-08 covers the ten decisions of document version 1.0 and is labelled so.*
 
 ## The job
 
