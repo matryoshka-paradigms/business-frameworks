@@ -1,13 +1,13 @@
 ---
 name: business-frameworks
-description: Operating judgement for a business from launch to about 50M US dollars of revenue: decision frameworks on V = CF/(r − g), the market as a chain of nodes, an ethics floor tested before anything is ranked, the worker and quality vectors, and branches on the customer, owner, strategy, operations, communication, ideas, platforms and crowds. Use when the user runs or advises a business and must decide about value, cash flow, cost of capital, growth, the market or a venture before its first sale — reinvest or distribute, owner pay, the cash cycle, runway, a hurdle rate, concentration, growth pace, a price, an adjacency, pricing power, a shock, what to delegate — or about people and work: may we do this at all, a safety objection, a fact someone is owed, a role, a measure, a bonus, a known defect, a standard. The top layer is free; deeper nodes and applied decisions are paid per node over x402 (USDC on Base), never above USD 0.05, with the user's approval; no bundle is sold. Not legal, tax or investment advice.
-license: MIT for the files in this repository (this skill, its references, the manifest and the README); free-layer text quoted from the dataset card CC-BY-ND-4.0; paid node text all rights reserved (see LICENSE.md)
+description: "Operating judgement for a business from launch to about 50M US dollars of revenue: decision frameworks on V = CF/(r − g), the market as a chain of nodes, an ethics floor tested before anything is ranked, the worker and quality vectors, and branches on the customer, owner, strategy, operations, communication, ideas, platforms and crowds. Use when the user runs or advises a business and must decide about value, cash flow, cost of capital, growth, the market or a venture before its first sale — reinvest or distribute, owner pay, the cash cycle, runway, a hurdle rate, concentration, growth pace, a price, an adjacency, pricing power, a shock, what to delegate — or about people and work: may we do this at all, a safety objection, a fact someone is owed, a role, a measure, a bonus, a known defect, a standard. The top layer is free; deeper nodes and applied decisions are paid per node over x402 (USDC on Base), never above USD 0.05, with the user's approval; no bundle is sold. Not legal, tax or investment advice."
+license: MIT
 compatibility: Needs outbound HTTPS to business-frameworks.matryoshka-paradigms.workers.dev. The free layer needs nothing else. Paid calls need an x402 client and a wallet holding USDC on Base, both supplied and controlled by the user.
 metadata:
   author: Joseph McHenry
   author-url: https://matryoshkaparadigms.com/author
   publisher: Matryoshka Paradigms LLC (Oregon), https://matryoshkaparadigms.com/
-  skill-version: "0.7.4"
+  skill-version: "0.7.5"
   product-version: "1.7.0"
   endpoint-build: "2026.12.13"
   homepage: https://huggingface.co/datasets/Matryoshka-Paradigms/business-frameworks
