@@ -1,6 +1,6 @@
 # Business Frameworks — what the nodes do for an agent
 
-*For agents, and for the people who configure them. Free. Document version 1.7.0 (endpoint build 2026.12.13); the measurement of 2026-10-08 covers the ten decisions of document version 1.0 and is labelled so.*
+*For agents, and for the people who configure them. Free. Document version 1.7.0 (endpoint build 2026.12.22); the measurement of 2026-10-08 covers the ten decisions of document version 1.0 and is labelled so.*
 
 ## The job
 
@@ -69,7 +69,7 @@ The key is in [`ACCEPTED-LIST-PUBLIC-KEY.txt`](ACCEPTED-LIST-PUBLIC-KEY.txt) at 
 
 ## Three worked calls
 
-Every response below is the shape the endpoint returns; the figures are invented for the example, and nothing in a request names a company. Handles, token counts and prices are the catalogue's on 2026-12-12 (endpoint build 2026.12.05); the catalogue carries the ones in force.
+Every response below is the shape the endpoint returns; the figures are invented for the example, and nothing in a request names a company. Handles, token counts and prices are the catalogue's on 2026-12-22 (endpoint build 2026.12.22, under the price table in force since 2026-12-22 21:53 UTC); the catalogue carries the ones in force.
 
 **A narrow question: one node.** The user asks whether an input shortage is real or just a price. The free `market` node frames it (the verdict is read from what is committed, not from the price); the smallest descent is `market/decide/verdict`. `GET /node/market/decide/verdict` answers 402 with the price in the body: `{"error":"payment_required","handle":"business-frameworks/market/decide/verdict@1.6.1","price_usd":0.007,"tokens":234,"payment":{...},"how_to_pay":{...}}`. The agent states the handle and the price, the user approves, the request is repeated with the payment header, and the node comes back: `{"handle":"business-frameworks/market/decide/verdict@1.6.1","variant":"full","text":"Inputs: whether the node is short of capacity inside the horizon; ...","levels":{"lede":"...","conditions":"...","reasoning":"..."},"related":[...],"cite_as":"McHenry, J. (2026). Business Frameworks, version 1.6.1, business-frameworks/market/decide/verdict@1.6.1."}`. One call, $0.007 on 2026-12-12, cited by its handle.
 
