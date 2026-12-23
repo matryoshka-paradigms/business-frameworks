@@ -1,6 +1,6 @@
 # Handles — Business Frameworks, document version 1.7.0
 
-Copied from the catalogue of endpoint build 2026.12.05 on 2026-12-12, during a price study that ends on 2026-12-13 (UTC). The live catalogue is the authority on handles, token counts, prices and bundles; if this file and the catalogue differ, the catalogue is right. All handles are prefixed `business-frameworks/`. From 1.7.0 a node keeps its version until its words, its links or its citations change: 118 nodes carry `@1.7.0` and 69 carry `@1.6.1`, and the first version in a row's last column is the one its handle carries now. Each earlier version listed in a row still answers at its own handle, with that version's text. Fifteen of the 81 decisions have an apply route; the other 66, and the 25 methods written in the decision shape, are served as nodes only.
+Copied from the catalogue of endpoint build 2026.12.22 on 2026-12-22, under the signed price table in force since 2026-12-22 21:53 UTC (`value/why` at USD 0.02; every other price as set for the price study of 2026-12-06 to 2026-12-13 UTC). The live catalogue is the authority on handles, token counts, prices and bundles; if this file and the catalogue differ, the catalogue is right. All handles are prefixed `business-frameworks/`. From 1.7.0 a node keeps its version until its words, its links or its citations change: 118 nodes carry `@1.7.0` and 69 carry `@1.6.1`, and the first version in a row's last column is the one its handle carries now. Each earlier version listed in a row still answers at its own handle, with that version's text. Fifteen of the 81 decisions have an apply route; the other 66, and the 25 methods written in the decision shape, are served as nodes only.
 
 | Path | Title | Layer | Tokens (terse) | Price | Apply route | Versions |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ Copied from the catalogue of endpoint build 2026.12.05 on 2026-12-12, during a p
 | `risk` | Risk (r) | 1 | 275 (91) | free |  | 1.7.0, 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
 | `growth` | Growth (g) | 1 | 229 (94) | free |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
 | `value/15s` | Long-term shareholder value in fifteen seconds | 1 | 83 (83) | free |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
-| `value/why` | Why value is the objective, and what moves it | 2 | 290 (89) | USD 0.0021 |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
+| `value/why` | Why value is the objective, and what moves it | 2 | 290 (89) | USD 0.02 |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
 | `value/band/sub-1m` | Value below $1M: the owner is the business | 2 | 311 (106) | USD 0.01 |  | 1.7.0, 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
 | `value/band/5-25m` | Value $5–25M: the business becomes an asset | 2 | 405 (114) | USD 0.012 |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
 | `value/band/25-50m` | Value $25–50M: value is position | 2 | 243 (44) | USD 0.0021 |  | 1.6.1, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0 |
