@@ -41,7 +41,7 @@ Twenty-five nodes are free. One hundred and sixty-two deeper nodes are sold one 
 
 1. Read `SKILL.md`. It is the whole skill.
 2. Confirm the only host named is the one above, and that the pay-to address in the payment rules equals `product.pay_to` in the live catalogue.
-3. Pin the tagged release you reviewed (this one is `v0.7.5`) if you want the text you reviewed to be the text that runs.
+3. Pin the tagged release you reviewed (this one is `v0.7.6`) if you want the text you reviewed to be the text that runs.
 4. The skill ships no code. If a body you send to an apply route fails its schema, the endpoint answers `400` and does not charge; check bodies against `input_schema` before paying all the same.
 
 ## Check what you were served
@@ -58,6 +58,7 @@ Scope is businesses up to about $50M revenue. This is not legal, tax or investme
 
 ## Changes
 
+- **0.7.6 (2026-12-22)** — for endpoint build 2026.12.22, which reads signed price tables from the node bucket and quotes from the one in force (`GET /prices`, free; `price_table` on `/catalogue` and `/health`). The skill, `server.json`, `OVERVIEW.md` and `DECISIONS.md` name the build. The price of `value/why` follows the table in force since 2026-12-22 21:53 UTC, USD 0.02, in the skill's price sentence and the handle reference; no node text and no other price changed.
 - **0.7.5 (2026-12-22)** — a patch: no node text, no price and no endpoint build changed. The skill's header now reads as strict YAML: the description is in quotes, where since 0.7.1 a colon inside it made strict readers reject the header. `LICENSE.md` puts every file in this repository under MIT, where it used to name four, and repeats the card's license as it stands at document version 1.7.0. The skill's `license` field reads `MIT`.
 - **0.7.4 (2026-12-13)** — for endpoint build 2026.12.13; no node text and no price changed. The skill's trigger description is back under the 1,024-character cap (1,074 at 0.7.2 and 0.7.3) and names the customer, owner, strategy, operations, communication, idea, platform and crowd branches; the payment rules say that every price on a JSON surface is a number (the build ends the "$0.011" strings on the apply schemas and the sets' totals); `server.json` names build 2026.12.13 and describes the product as nodes sold singly, with no mention of bundles; the skill, `OVERVIEW.md` and `DECISIONS.md` name build 2026.12.13.
 - **0.7.3 (2026-12-12)** — a patch: the sentence on what the endpoint records is shortened, in this README and in the skill. Nothing else changed.
