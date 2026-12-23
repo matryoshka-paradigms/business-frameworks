@@ -7,9 +7,9 @@ metadata:
   author: Joseph McHenry
   author-url: https://matryoshkaparadigms.com/author
   publisher: Matryoshka Paradigms LLC (Oregon), https://matryoshkaparadigms.com/
-  skill-version: "0.7.5"
+  skill-version: "0.7.6"
   product-version: "1.7.0"
-  endpoint-build: "2026.12.13"
+  endpoint-build: "2026.12.22"
   homepage: https://huggingface.co/datasets/Matryoshka-Paradigms/business-frameworks
 ---
 
@@ -33,7 +33,7 @@ Base URL: `https://business-frameworks.matryoshka-paradigms.workers.dev`
 | apply | A decision node's rule run on the user's numbers | 15 routes | USD 0.011 each on 2026-12-12: the applied decision's own price (`apply_price_usd` in the catalogue), not its node's |
 | set | The nodes a broad task takes, named free by the resolver, in the order to read them | 20 | nothing for the list; no bundle is sold, and each node is bought at its own price |
 
-The prices in this table are the catalogue's on 2026-12-12 (endpoint build 2026.12.05), during a price study that ends on 2026-12-13 (UTC), when prices are reviewed. The catalogue and each `402` carry the price in force.
+The prices in this table are the catalogue's on 2026-12-22 (endpoint build 2026.12.22, under the signed price table in force since 2026-12-22 21:53 UTC: `value/why` at USD 0.02, every other price as set for the price study of 2026-12-06 to 2026-12-13 UTC). The catalogue and each `402` carry the price in force; `GET /prices` serves the table in force.
 
 Every node is served in three variants at the same price: `full` (the default: the lede, its conditions and its reasoning), `terse` (`?variant=terse`: the lede alone, which is right on its own, only coarser) and `agent` (`?variant=agent`: the same accepted text as fields — `scope`, `inputs`, `rule`, `action`, `check`, `reasoning`, `units`, a worked `example`, the `apply` route, the `recheck` and two strings to paste unchanged, `recheck_note` and `closing_citation`). Read `agent` when you will answer from the node; nothing in it is new text. A set's list names its central node full and the rest terse; each is bought on its own.
 
