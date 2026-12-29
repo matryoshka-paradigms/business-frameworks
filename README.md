@@ -25,7 +25,7 @@ Operating judgement for running a business from launch to about $50M in revenue,
 
 There is no code here: no scripts, hooks, MCP servers or binaries. The skill makes HTTPS requests to one host, `business-frameworks.matryoshka-paradigms.workers.dev`. (The endpoint itself also serves the nodes as an MCP server at `/mcp`, and describes itself at `/llms.txt`, `/.well-known/x402` and `/openapi.json`; the skill needs none of them.)
 
-What the endpoint records: the endpoint keeps a request log: time, method, path, status, duration, user agent, whether a payment header was present, and the payer address and transaction when a call settles — never a request body, an applied decision's inputs, or a query string. The words of a resolver question are kept apart from that log for 90 days, then deleted, with the time, the match and the user agent and without the payer: e-mail addresses, links, keys, handles and numbers of seven digits or more are masked first, but names are not detected, so leave them out. Daily counts, which hold no words, are kept.
+What the endpoint records: the endpoint keeps a request log: time, method, path, status, duration, user agent, whether a payment header was present, and the payer address and transaction when a call settles — never a request body, an applied decision's inputs, or a query string. The words of a resolver question are kept apart from that log for 90 days, then deleted, with the time, the entry used, the match, the endpoint build and the user agent, and without the payer: e-mail addresses, links, keys, handles and numbers of seven digits or more are masked first, but names are not detected, so leave them out. Daily counts, which hold no words, are kept.
 
 ## Install
 
